@@ -8,6 +8,8 @@ We built it for the BMW track of the EHL Grand Finale 2026.
 
 **Live demo:** https://product-minds-on-wheels.vercel.app
 
+![PMW portfolio radar comparing customer themes across vehicles](docs/reports/vishwa-phase2/portfolio-desktop.png)
+
 ```
 Customer voice → Signal → Root cause → Customer need → Requirement → Priority + Confidence → PM decision → Audit trail
 ```
@@ -79,6 +81,15 @@ data/*.xlsx, *.PDF ──► pipeline/ (Python) ──► db/pmw.sqlite ──�
 
 Two rules keep it honest. The AI writes the words, but the numbers come from code. And priority and confidence are
 scored separately: an important requirement with weak evidence goes to Validate first, not Act.
+
+## Verified implementation results
+
+- The phase-two migration enriched **131 existing requirements** while preserving every original field and **807 pre-existing audit events**.
+- A clean rebuild produces **61 requirements**: 45 core requirements, 10 equipment quick wins and 6 survey-only market conflicts from all eight supplied files.
+- Score-parity and supporting Node checks pass across all 61 rebuilt requirements.
+- Evidence coverage explicitly remains unknown where source markets have no customer comments; the system does not manufacture zero or full coverage.
+
+These are implementation and data-integrity results, not claims about future customer satisfaction or commercial impact.
 
 ## Regions instead of logins
 
@@ -154,6 +165,13 @@ database; locally it uses `db/pmw.sqlite`. `web/lib/db.ts` picks between them.
 - **No tracking:** no analytics, a self-hosted font, and search engines are kept out (robots meta tag,
   `robots.txt` and an `X-Robots-Tag` header). The voice assistant is the only part that talks to an outside
   service, and only after you click the mic.
+
+## Prototype limitations and next steps
+
+- Region selection demonstrates access rules but is not authentication; production use requires BMW single sign-on and authorization.
+- The system uses hackathon-provided data and should not be treated as a production recommendation engine.
+- AI-generated requirement wording remains a draft until a product manager confirms it.
+- Production work would add enterprise identity, governed data ingestion, role-based approvals, monitoring and evaluation with real product teams.
 
 ## Where things live
 
